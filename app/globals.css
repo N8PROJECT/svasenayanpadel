@@ -328,11 +328,11 @@ img {
   position: relative;
   pointer-events: auto;
   width: 100%;
-  height: 58px;
+  height: 66px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding: 0 9px 0 26px;
+  padding: 0 9px;
   background: rgba(247, 244, 234, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -348,11 +348,11 @@ img {
   box-shadow: 0 10px 32px rgba(16, 42, 33, 0.16);
 }
 .wordmark {
-  font-weight: 800;
-  font-size: 1.0625rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   justify-self: start;
+}
+.wordmark img {
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 .nav-desktop {
   display: flex;
@@ -398,12 +398,16 @@ img {
   display: none;
   width: 44px;
   height: 44px;
-  border: 0;
-  background: transparent;
+  border: 1px solid var(--forest-20);
+  background: var(--brand-ivory);
   border-radius: 50%;
   cursor: pointer;
   align-items: center;
   justify-content: center;
+}
+.menu-trigger[aria-expanded="true"] {
+  background: var(--brand-cream);
+  border-color: var(--brand-forest);
 }
 .burger,
 .burger::before {
@@ -414,6 +418,9 @@ img {
   border-radius: 2px;
   position: relative;
   transition: transform var(--dur) var(--ease);
+}
+.burger:not(.burger--open) {
+  transform: translateY(-3px);
 }
 .burger::before {
   content: "";
@@ -432,27 +439,38 @@ img {
   top: calc(100% + 8px);
   left: 0;
   right: 0;
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: var(--space-1);
   padding: var(--space-4);
   background: var(--brand-forest);
   color: var(--brand-cream);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--cream-18);
+  border-radius: 1.125rem;
   box-shadow: 0 16px 40px rgba(16, 42, 33, 0.35);
-}
-.nav-mobile a:not(.btn) {
-  padding: var(--space-3) var(--space-2);
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  min-height: 48px;
-  display: flex;
-  align-items: center;
-  border-bottom: 1px solid var(--cream-18);
+  max-height: calc(100dvh - 5.75rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .nav-mobile .btn {
-  margin-top: var(--space-4);
+  margin-top: var(--space-2);
+}
+.nav-mobile a:not(.btn) {
+  padding: var(--space-3);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: var(--radius-sm);
+}
+.nav-mobile a:not(.btn):hover,
+.nav-mobile a:not(.btn)[aria-current="true"] {
+  background: rgba(241, 235, 221, 0.1);
+}
+.nav-mobile a:not(.btn) .arrow {
+  color: var(--brand-gold);
 }
 
 /* ---------- hero ---------- */
@@ -469,6 +487,12 @@ img {
   position: absolute;
   inset: 0;
   z-index: -2;
+}
+.hero-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
 }
 .hero-overlay {
   position: absolute;
@@ -779,6 +803,12 @@ img {
 .dj-second .photo {
   outline: 8px solid var(--brand-forest);
 }
+.dj-booth-photo img {
+  object-position: right center;
+}
+.dj-detail-photo img {
+  object-position: left center;
+}
 @media (max-width: 1023px) {
   .dj-grid {
     grid-template-columns: 1fr;
@@ -1062,6 +1092,7 @@ img {
   padding-bottom: clamp(3rem, 7vw, 6rem);
 }
 .footer-cta {
+  align-items: flex-start;
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
@@ -1166,6 +1197,9 @@ img {
   .navbar {
     grid-template-columns: 1fr auto;
   }
+  .nav-mobile:not([hidden]) {
+    display: flex;
+  }
   .hero-inner {
     flex-direction: column;
     align-items: flex-start;
@@ -1222,10 +1256,13 @@ img {
 @media (max-width: 639px) {
   .site-header {
     inset: 14px 0 auto;
+    padding-inline: 12px;
   }
   .navbar {
-    height: 52px;
-    padding-left: 20px;
+    padding-inline: 6px;
+  }
+  .nav-actions {
+    gap: var(--space-1);
   }
   .hero {
     height: max(640px, 100svh);
@@ -1323,4 +1360,210 @@ img {
     transform: none;
     padding-left: 0;
   }
+}
+
+.membership-content,
+.membership-group {
+  display: grid;
+  gap: var(--space-6);
+}
+.membership-content {
+  gap: clamp(2.75rem, 6vw, 5.5rem);
+}
+.membership-header {
+  display: grid;
+  gap: var(--space-6);
+}
+.membership-header .section-heading {
+  margin-bottom: 0;
+}
+.membership-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.membership-nav a {
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--forest-20);
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.membership-nav a:hover {
+  background: var(--brand-ivory);
+  border-color: var(--brand-forest);
+}
+.membership-group-title {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 600;
+  line-height: 1;
+}
+.membership-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+.membership-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-6);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  background: var(--brand-ivory);
+  border: 1px solid var(--forest-20);
+  border-top: 3px solid var(--brand-copper);
+  border-radius: var(--radius-md);
+}
+.membership-card--individual {
+  border-top-color: var(--brand-olive-dark);
+  box-shadow: 0 8px 24px rgba(16, 42, 33, 0.06);
+}
+.membership-card h4 {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.85rem, 3vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1;
+}
+.membership-card > .btn {
+  margin-top: auto;
+}
+.membership-stats,
+.membership-prices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  font-variant-numeric: tabular-nums;
+}
+.membership-stats {
+  padding-block: var(--space-3);
+  border-block: 1px solid var(--forest-20);
+}
+.membership-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+.membership-stats dd {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.membership-stats dt,
+.membership-prices dt,
+.membership-note {
+  font-size: 0.8125rem;
+}
+.membership-prices {
+  padding: var(--space-3);
+  background: var(--brand-cream);
+  border-radius: var(--radius-sm);
+}
+.membership-prices dt {
+  margin-bottom: var(--space-1);
+}
+.membership-prices dd {
+  font-size: clamp(0.875rem, 1.32vw, 1.15rem);
+  font-weight: 800;
+}
+.membership-benefits {
+  display: grid;
+  gap: var(--space-3);
+  padding-left: 1.2em;
+  list-style: disc;
+  font-size: 0.9375rem;
+}
+.membership-benefits li::marker {
+  color: var(--brand-olive-dark);
+}
+.membership-founding {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  border: 0;
+  background: linear-gradient(135deg, var(--brand-forest-deep), var(--brand-forest));
+  color: var(--brand-cream);
+}
+.membership-founding-price {
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.membership-founding-price span {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.membership-founding .btn {
+  justify-self: start;
+  background: var(--brand-cream);
+  color: var(--brand-forest-deep);
+}
+.membership-founding .btn:hover {
+  background: var(--brand-paper);
+}
+.membership-founding .btn:focus-visible {
+  outline-color: var(--brand-cream);
+}
+.membership-founding .membership-benefits li::marker {
+  color: var(--brand-gold);
+}
+@media (max-width: 899px) {
+  .membership-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 639px) {
+  .membership-founding {
+    grid-template-columns: 1fr;
+  }
+  .membership-founding .btn {
+    grid-column: 1;
+  }
+}
+.reclub-cta {
+  margin-top: var(--space-4);
+}
+@media (min-width: 1024px) {
+  .courts-grid {
+    grid-template-columns: 6fr 5fr;
+  }
+  .courts-grid .venue-facilities {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .courts-grid .about-copy {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+.venue-facilities h3, .venue-hours h3 {
+  margin-bottom: var(--space-3);
+}
+.venue-facilities ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.venue-facilities li {
+  border-top: 1px solid var(--forest-20);
+  padding: var(--space-3) 0;
+}
+.venue-hours {
+  width: 100%;
+  max-width: 24rem;
+}
+.venue-hours dl, .venue-hours dd {
+  margin: 0;
+}
+.venue-hours dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-top: 1px solid var(--forest-20);
+  padding: var(--space-3) 0;
 }

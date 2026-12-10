@@ -1,13 +1,10 @@
-# PADELIX landing page
-Next.js 15 (App Router) + Framer Motion + plain CSS tokens.
+﻿# SVA Senayan Padel Club
 
-    npm install && npm run dev
+Next.js App Router landing page for SVA Senayan Padel Club at STC Senayan.
 
-Add photos to `public/images/`: hero, about-1, about-2, tournament-lisbon, tournament-cascais,
-community-1..5, testimonial-1, testimonial-2 (.jpg). Missing files fall back to a tonal placeholder.
-All copy marked TODO in `lib/data.ts` (metrics, events, contacts, testimonial consent) must be verified.
+```sh
+npm install
+npm run dev
+```
 
-## Brand update (SVA-inspired)
-Palette, fonts (Manrope + Cormorant Garamond), grain and event variants (standard / featured / championship)
-are defined in `app/globals.css`, `components/ui.tsx` and `lib/data.ts`. Placeholders are forest/cream/olive
-frames with abstract court geometry; real photos placed in `public/images/` automatically cover them.
+Venue details and rates are sourced from [Courtside](https://courtside.id/clubs/sva-senayan-padel-club). WhatsApp contacts and club activities are listed on [Reclub](https://reclub.co/id/clubs/%40sva-senayan-padel-club). The venue image in `public/images/sva-club.jpg` is from the Courtside listing.

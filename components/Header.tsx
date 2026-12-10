@@ -1,13 +1,16 @@
 "use client";
-import { useEffect, useState } from "react";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { NAV, BOOK_URL } from "@/lib/data";
-import { PrimaryButton } from "./ui";
+import { NAV, BOOK_URL, CLUB_NAME } from "@/lib/data";
+import { Arrow, PrimaryButton } from "./ui";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
+  const headerRef = useRef<HTMLElement>(null);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -33,13 +36,33 @@ export default function Header() {
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      menuTriggerRef.current?.focus();
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) {
+        setOpen(false);
+      }
+    };
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onResize = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointerDown);
+    desktop.addEventListener("change", onResize);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointerDown);
+      desktop.removeEventListener("change", onResize);
+    };
   }, [open]);
 
   return (
     <motion.header
+      ref={headerRef}
       className="site-header"
       initial={{ y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
@@ -49,10 +72,10 @@ export default function Header() {
         <a
           href="#top"
           className="wordmark"
-          aria-label="PADELIX — back to top"
+          aria-label={`${CLUB_NAME} — back to top`}
           onClick={() => setOpen(false)}
         >
-          SVA SENAYAN
+          <Image src="/images/sva-logo.jpg" alt="" width={56} height={56} priority />
         </a>
         <nav aria-label="Primary" className="nav-desktop">
           {NAV.map((n) => (
@@ -71,6 +94,7 @@ export default function Header() {
             Book a court
           </PrimaryButton>
           <button
+            ref={menuTriggerRef}
             type="button"
             className="menu-trigger"
             aria-expanded={open}
@@ -84,6 +108,20 @@ export default function Header() {
             />
           </button>
         </div>
+        <nav id="mobile-menu" className="nav-mobile" aria-label="Mobile" hidden={!open}>
+          {NAV.map(({ label, href }) => (
+            <a
+              key={href}
+              href={href}
+              aria-current={active === href ? "true" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {label}
+              <Arrow />
+            </a>
+          ))}
+          <PrimaryButton href={BOOK_URL} icon>Book a court</PrimaryButton>
+        </nav>
       </div>
     </motion.header>
   );

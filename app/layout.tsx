@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
+import { CLUB_NAME } from "@/lib/data";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -16,9 +17,9 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: "SVA Senayan — Private padel gatherings & curated tournaments",
+  title: `${CLUB_NAME} | Indoor Padel in Central Jakarta`,
   description:
-    "A small selection of padel tournaments, arranged with care and intention. Request entry and play.",
+    "Book one of three indoor, air-conditioned padel courts at STC Senayan, Level 6. Join matchplay, coaching and club events in Central Jakarta.",
 };
 
 export default function RootLayout({
